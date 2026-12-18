@@ -152,9 +152,14 @@ now = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
 def ts(dt):
     return dt.strftime('%Y%m%d%H%M%S +0000')
 
+WIN_START, WIN_END = ts(now - timedelta(hours=3)), ts(now + timedelta(days=3))
+def keep_window(el):
+    # keep only shows from 3 hours ago to 3 days ahead, so TVs load the guide fast
+    return (el.get('stop') or '') >= WIN_START and (el.get('start') or '') <= WIN_END
+
 epg_path = os.path.join(OUT, 'epg.xml.gz')
 matched_with_data = set()
-with gzip.open(epg_path, 'wt', encoding='utf-8', compresslevel=6) as out:
+with gzip.open(epg_path, 'wt', encoding='utf-8', compresslevel=9) as out:
     out.write('<?xml version="1.0" encoding="UTF-8"?>\n<tv generator-info-name="my-epg">\n')
     for ch in layout:
         logo = f'<icon src="{escape(ch["logo"], {chr(34): "&quot;"})}"/>' if ch.get('logo') else ''
@@ -174,7 +179,7 @@ with gzip.open(epg_path, 'wt', encoding='utf-8', compresslevel=6) as out:
                     el.clear()
                 continue
             ours = targets.get(el.get('channel'))
-            if ours:
+            if ours and keep_window(el):
                 for our in ours:
                     el.set('channel', our)
                     out.write(ET.tostring(el, encoding='unicode').strip() + '\n')
