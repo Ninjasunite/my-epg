@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninjasunite TV Setup</title>
+<style>
+  :root { --bg:#0e1116; --card:#171c24; --line:#2a323f; --text:#e8ecf1; --dim:#9aa6b5; --accent:#35c486; --warn:#f0b35a; --bad:#ef6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  p { margin:0 0 12px; }
+  .dim { color:var(--dim); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-top:16px; }
+  .step { display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:var(--accent); color:#06281a; font-weight:700; margin-right:8px; font-size:14px; }
+  label { display:block; font-size:14px; color:var(--dim); margin:12px 0 4px; }
+  input[type=text], input[type=password] { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:#0f141b; color:var(--text); font-size:16px; }
+  input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  button { width:100%; padding:13px; border:0; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; margin-top:12px; }
+  button.primary { background:var(--accent); color:#06281a; }
+  button.plain { background:#232b37; color:var(--text); }
+  button:disabled { opacity:.5; cursor:default; }
+  .msg { margin-top:12px; font-size:14px; min-height:20px; }
+  .msg.bad { color:var(--bad); } .msg.ok { color:var(--accent); } .msg.warn { color:var(--warn); }
+  .linkbox { display:flex; gap:8px; margin-top:6px; }
+  .linkbox input { flex:1; font-size:13px; }
+  .linkbox button { width:auto; margin:0; padding:0 16px; }
+  .hidden { display:none; }
+  ol { padding-left:20px; margin:8px 0 0; } li { margin-bottom:6px; }
+  .show { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--dim); margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ninjasunite TV Setup</h1>
+  <p class="dim">Get the organized channel categories and a full TV guide on your own TV. You need your own login from the same TV provider. This page does not give out logins.</p>
+
+  <div class="card">
+    <h2><span class="step">1</span>Your provider login</h2>
+    <p class="dim">Use the same server address, username and password your provider gave you. They stay in this browser and only go into your own playlist.</p>
+    <label for="server">Server address (or paste your provider's full M3U link)</label>
+    <input id="server" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="http://example.com:8080">
+    <label for="user">Username</label>
+    <input id="user" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="pass">Password</label>
+    <input id="pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="show"><input id="showpass" type="checkbox"><label for="showpass" style="margin:0">Show password</label></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>Make your playlist</h2>
+    <div id="googleBlock" class="hidden">
+      <p class="dim">Best option: save it to your own Google Drive. You get a link you can type into your TV app, and you can refresh it here any time.</p>
+      <button id="btnDrive" class="primary">Save to my Google Drive and get a link</button>
+      <button id="btnRefresh" class="plain">I did this before. Refresh my playlist</button>
+    </div>
+    <button id="btnDownload" class="plain">Download the playlist file instead</button>
+    <div id="msg" class="msg"></div>
+
+    <div id="result" class="hidden">
+      <label>Your playlist link</label>
+      <div class="linkbox"><input id="plink" type="text" readonly><button id="copyP" class="plain">Copy</button></div>
+      <p class="dim" style="margin-top:10px">Keep this link private. It has your login inside it, so anyone with the link can use your account.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>Add it to your TV app</h2>
+    <ol>
+      <li>In TiviMate go to Settings, Playlists, Add playlist, M3U playlist.</li>
+      <li>Enter your playlist link (or pick the downloaded file with the folder button).</li>
+      <li>The TV guide is already built in. If your app asks for a guide link, use the one below.</li>
+      <li>Turn off your old playlist so you don't see every channel twice.</li>
+    </ol>
+    <label>TV guide link</label>
+    <div class="linkbox"><input id="elink" type="text" readonly><button id="copyE" class="plain">Copy</button></div>
+    <p class="dim" style="margin-top:10px">The first load can take a minute or two. If your provider adds or changes channels later, come back here and press Refresh.</p>
+  </div>
+</main>
+
+<script>
+// Public Google sign-in ID for this page (not a secret). Empty = Google Drive option hidden.
+const GOOGLE_CLIENT_ID = '';
+const BASE = 'https://raw.githubusercontent.com/Ninjasunite/my-epg/epg/';
+const TEMPLATE_URL = BASE + 'playlist-template.m3u';
+const EPG_URL = BASE + 'epg.xml.gz';
+const FILE_NAME = 'ninjasunite-playlist.m3u';
+const $ = id => document.getElementById(id);
+
+$('elink').value = EPG_URL;
+$('showpass').onchange = e => $('pass').type = e.target.checked ? 'text' : 'password';
+
+function say(text, kind) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (kind || ''); }
+function busy(on) { for (const b of ['btnDrive', 'btnRefresh', 'btnDownload']) $(b).disabled = on; }
+function copyFrom(inputId, btnId) {
+  $(btnId).onclick = async () => {
+    const el = $(inputId);
+    try { await navigator.clipboard.writeText(el.value); } catch (e) { el.select(); document.execCommand('copy'); }
+    $(btnId).textContent = 'Copied'; setTimeout(() => $(btnId).textContent = 'Copy', 1500);
+  };
+}
+copyFrom('plink', 'copyP'); copyFrom('elink', 'copyE');
+
+// Pasting a full provider link fills all three boxes.
+$('server').addEventListener('change', () => {
+  const v = $('server').value.trim();
+  try {
+    const u = new URL(/^https?:\/\//i.test(v) ? v : 'http://' + v);
+    const un = u.searchParams.get('username'), pw = u.searchParams.get('password');
+    if (un && pw) { $('user').value = un; $('pass').value = pw; $('server').value = u.origin; }
+  } catch (e) {}
+});
+
+function readLogin() {
+  let server = $('server').value.trim(), user = $('user').value.trim(), pass = $('pass').value.trim();
+  if (!server || !user || !pass) throw new Error('Fill in the server address, username and password first.');
+  if (!/^https?:\/\//i.test(server)) server = 'http://' + server;
+  let u;
+  try { u = new URL(server); } catch (e) { throw new Error('That server address does not look right. It should look like http://example.com:8080'); }
+  if (/[\s\/]/.test(user) || /[\s\/]/.test(pass)) throw new Error('The username and password cannot have spaces or slashes.');
+  return { server: u.origin, user, pass };
+}
+
+async function buildPlaylist(login) {
+  const r = await fetch(TEMPLATE_URL, { cache: 'no-store' });
+  if (!r.ok) throw new Error('Could not load the channel list. Try again in a minute.');
+  const t = await r.text();
+  if (!t.startsWith('#EXTM3U') || t.indexOf('\n@@/') < 0) throw new Error('The channel list looks wrong. Try again later.');
+  const prefix = login.server + '/live/' + encodeURIComponent(login.user) + '/' + encodeURIComponent(login.pass) + '/';
+  return t.split('\n@@/').join('\n' + prefix);
+}
+function loginFromPlaylist(text) {
+  const m = text.match(/^(https?:\/\/[^\/\s]+)\/live\/([^\/\s]+)\/([^\/\s]+)\/\d+\.ts$/m);
+  if (!m) return null;
+  return { server: m[1], user: decodeURIComponent(m[2]), pass: decodeURIComponent(m[3]) };
+}
+function channelCount(text) { return (text.match(/^#EXTINF/gm) || []).length; }
+
+$('btnDownload').onclick = async () => {
+  try {
+    busy(true); const login = readLogin(); say('Building your playlist...');
+    const text = await buildPlaylist(login);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'audio/x-mpegurl' }));
+    a.download = FILE_NAME; document.body.appendChild(a); a.click(); a.remove();
+    say('Downloaded ' + channelCount(text) + ' channels as ' + FILE_NAME + '. Keep the file private, your login is inside it.', 'ok');
+  } catch (e) { say(e.message, 'bad'); } finally { busy(false); }
+};
+
+// ---------- Google Drive ----------
+let tokenClient = null;
+function getToken() {
+  return new Promise((resolve, reject) => {
+    if (!tokenClient) return reject(new Error('Google sign-in is still loading. Try again in a few seconds.'));
+    tokenClient.callback = resp => resp && resp.access_token ? resolve(resp.access_token) : reject(new Error('Google sign-in was cancelled.'));
+    tokenClient.error_callback = () => reject(new Error('Google sign-in was closed or blocked. Allow pop-ups for this page and try again.'));
+    tokenClient.requestAccessToken();
+  });
+}
+async function drive(token, url, opts) {
+  opts = opts || {};
+  opts.headers = Object.assign({ Authorization: 'Bearer ' + token }, opts.headers || {});
+  const r = await fetch(url, opts);
+  if (!r.ok) throw new Error('Google Drive said no (' + r.status + '). Try again.');
+  return r;
+}
+async function findFile(token) {
+  const q = encodeURIComponent("name='" + FILE_NAME + "' and trashed=false");
+  const j = await (await drive(token, 'https://www.googleapis.com/drive/v3/files?q=' + q + '&orderBy=modifiedTime desc&fields=files(id)')).json();
+  return j.files && j.files.length ? j.files[0].id : null;
+}
+async function saveFile(token, id, text) {
+  if (id) {
+    await drive(token, 'https://www.googleapis.com/upload/drive/v3/files/' + id + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'audio/x-mpegurl' }, body: text });
+    return id;
+  }
+  const form = new FormData();
+  form.append('metadata', new Blob([JSON.stringify({ name: FILE_NAME, mimeType: 'audio/x-mpegurl' })], { type: 'application/json' }));
+  form.append('file', new Blob([text], { type: 'audio/x-mpegurl' }));
+  const j = await (await drive(token, 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', body: form })).json();
+  await drive(token, 'https://www.googleapis.com/drive/v3/files/' + j.id + '/permissions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'reader', type: 'anyone' }) });
+  return j.id;
+}
+function showLink(id, text, verb) {
+  $('plink').value = 'https://drive.google.com/uc?export=download&id=' + id;
+  $('result').classList.remove('hidden');
+  say(verb + ' ' + channelCount(text) + ' channels in your Google Drive. Your link is below.', 'ok');
+}
+
+$('btnDrive').onclick = async () => {
+  try {
+    busy(true); const login = readLogin();
+    say('Waiting for Google sign-in...'); const token = await getToken();
+    say('Building your playlist...'); const text = await buildPlaylist(login);
+    say('Saving to your Google Drive...');
+    const id = await saveFile(token, await findFile(token), text);
+    showLink(id, text, 'Saved');
+  } catch (e) { say(e.message, 'bad'); } finally { busy(false); }
+};
+
+$('btnRefresh').onclick = async () => {
+  try {
+    busy(true); say('Waiting for Google sign-in...'); const token = await getToken();
+    const id = await findFile(token);
+    if (!id) throw new Error('No saved playlist found on this Google account. Fill in step 1 and use the green button.');
+    let login = null;
+    try { login = readLogin(); } catch (e) {}
+    if (!login) {
+      say('Reading your saved playlist...');
+      login = loginFromPlaylist(await (await drive(token, 'https://www.googleapis.com/drive/v3/files/' + id + '?alt=media')).text());
+      if (!login) throw new Error('Could not read the login from your saved playlist. Fill in step 1 and try again.');
+    }
+    say('Building your playlist...'); const text = await buildPlaylist(login);
+    say('Saving to your Google Drive...'); await saveFile(token, id, text);
+    showLink(id, text, 'Refreshed');
+  } catch (e) { say(e.message, 'bad'); } finally { busy(false); }
+};
+
+if (GOOGLE_CLIENT_ID) {
+  $('googleBlock').classList.remove('hidden');
+  const s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => { tokenClient = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.file', callback: () => {} }); };
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>

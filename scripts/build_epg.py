@@ -521,6 +521,16 @@ print(f'  channels: {len(layout)}, with real schedules: {real}, with name blocks
 json.dump({'built': now.isoformat(), 'stats': stats, 'real_schedules': real, 'channels': len(layout), 'share_entries': len(share_channels)},
           open(os.path.join(OUT, 'report.json'), 'w'), indent=1)
 
+# ---------- playlist template for the share page (no logins: "@@" stands for server/live/user/pass) ----------
+share_epg = os.environ.get('EPG_URL', '')
+tl = [f'#EXTM3U url-tvg="{share_epg}" x-tvg-url="{share_epg}"']
+for ch in layout:
+    nm = ch['name'].replace(',', ' ')
+    tl.append(f'#EXTINF:-1 tvg-id="{ch["tvg_id"]}" tvg-name="{nm}" tvg-logo="{ch.get("logo", "")}" group-title="{ch["title"]}",{nm}')
+    tl.append(f'@@/{ch["stream_id"]}.ts')
+open(os.path.join(OUT, 'playlist-template.m3u'), 'w', encoding='utf-8').write('\n'.join(tl) + '\n')
+print('Playlist template written')
+
 # ---------- playlists (only when logins are provided as secrets) ----------
 accounts = [l.split() for l in os.environ.get('IPTV_ACCOUNTS', '').splitlines() if l.strip()]
 if accounts:
