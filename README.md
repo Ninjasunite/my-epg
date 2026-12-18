@@ -3,7 +3,10 @@
 Russ's custom IPTV guide.
 
 **Guide link for every TV:**
-`https://raw.githubusercontent.com/Wrap-pay/my-epg/epg/epg.xml.gz`
+`https://raw.githubusercontent.com/Ninjasunite/my-epg/epg/epg.xml.gz`
+
+**Guide link to share with anyone on the same provider (no custom playlist needed):**
+`https://raw.githubusercontent.com/Ninjasunite/my-epg/epg/epg-share.xml.gz`
 
 - `streams.json`: the provider's channel list (names and IDs only, no logins)
 - `scripts/organize.py`: sorts channels into the custom groups with emojis

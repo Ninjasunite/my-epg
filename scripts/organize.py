@@ -267,7 +267,9 @@ for (group, _), items in buckets.items():
                 epg = ch['epg_channel_id']; break
     layout.append({'group': group, 'name': name, 'stream_id': best['stream_id'],
                    'epg_id': epg, 'logo': best.get('stream_icon') or '',
-                   'q': quality(norm(best['name'])), 'num': best['num']})
+                   'q': quality(norm(best['name'])), 'num': best['num'],
+                   # every copy of this channel on the provider: [name as the provider writes it, provider guide ID]
+                   'members': [[ch['name'], ch['epg_channel_id'] if ch['epg_channel_id'] != 'TS' else ''] for ch, _ in items]})
 
 COUNTRY_ORDER = ['CA', 'CA FR', 'US', 'UK', 'Ireland', 'Australia', 'Caribbean']
 SUB_ORDER = ['Entertainment', 'Local', 'Regional', 'News', 'Sports', 'Movies', 'Kids', 'Docs & Lifestyle', 'Music', '24/7']

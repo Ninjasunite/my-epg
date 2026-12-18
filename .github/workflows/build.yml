@@ -53,7 +53,7 @@ jobs:
           git init -q -b epg
           git config user.name "epg-bot"
           git config user.email "epg-bot@users.noreply.github.com"
-          git add epg.xml.gz report.json guide_channels.json.gz unmatched.json
+          git add epg.xml.gz epg-share.xml.gz report.json guide_channels.json.gz unmatched.json matched.json
           git commit -q -m "Guide update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" epg
 
