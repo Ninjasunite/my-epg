@@ -1,0 +1,73 @@
+name: Build my EPG
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # every 6 hours
+  workflow_dispatch:          # "Run workflow" button
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh channel list from provider (optional)
+        env:
+          IPTV_ACCOUNTS: ${{ secrets.IPTV_ACCOUNTS }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request
+          lines = [l.split() for l in os.environ.get('IPTV_ACCOUNTS', '').splitlines() if l.strip()]
+          if not lines or len(lines[0]) != 4:
+              print('No account secret, using the saved channel list'); raise SystemExit
+          _, server, user, pw = lines[0]
+          if not server.startswith('http'): server = 'http://' + server
+          url = f"{server.rstrip('/')}/player_api.php?username={user}&password={pw}&action=get_live_streams"
+          try:
+              data = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'IPTVSmarters'}), timeout=120))
+              if isinstance(data, list) and len(data) > 1000:
+                  json.dump(data, open('streams.json', 'w'))
+                  print(f'Channel list refreshed: {len(data)} channels')
+              else:
+                  print('Provider answer looked wrong, keeping the saved list')
+          except Exception as e:
+              print('Could not reach provider, keeping the saved list:', type(e).__name__)
+          PY
+
+      - name: Sort channels into groups
+        run: python3 scripts/organize.py streams.json layout.json
+
+      - name: Build guide and playlists
+        env:
+          IPTV_ACCOUNTS: ${{ secrets.IPTV_ACCOUNTS }}
+          EPG_URL: https://raw.githubusercontent.com/${{ github.repository }}/epg/epg.xml.gz
+        run: python3 scripts/build_epg.py layout.json out
+
+      - name: Publish guide to the epg branch
+        run: |
+          cd out
+          git init -q -b epg
+          git config user.name "epg-bot"
+          git config user.email "epg-bot@users.noreply.github.com"
+          git add epg.xml.gz report.json
+          git commit -q -m "Guide update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" epg
+
+      - name: Publish playlists to private gist (optional)
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        if: ${{ env.GIST_TOKEN != '' && env.GIST_ID != '' }}
+        run: |
+          git clone -q "https://x-access-token:${GIST_TOKEN}@gist.github.com/${GIST_ID}.git" gist
+          cp out/playlists/*.m3u gist/
+          cd gist
+          git config user.name "epg-bot"
+          git config user.email "epg-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Playlist update" || echo "No playlist changes"
+          git push -q
