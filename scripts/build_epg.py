@@ -142,6 +142,13 @@ for ch in layout:
         stats['none'] += 1
 print('Matching:', stats)
 
+# lists for tuning the matching (saved next to the guide)
+json.dump({code: chans for code, chans in guide_chans.items()},
+          gzip.open(os.path.join(OUT, 'guide_channels.json.gz'), 'wt', encoding='utf-8'))
+json.dump([{'stream_id': ch['stream_id'], 'name': ch['name'], 'group': ch['group'], 'epg_id': ch.get('epg_id', '')}
+           for ch in layout if not is_event(ch['group']) and ch['tvg_id'] not in links],
+          open(os.path.join(OUT, 'unmatched.json'), 'w'), indent=0)
+
 # guide id -> list of our ids, per guide
 wanted = {}
 for our, (code, gid) in links.items():
