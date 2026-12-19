@@ -1,0 +1,2108 @@
+[
+{
+"stream_id": 414156,
+"name": "ABC SPARK",
+"group": "CA | Entertainment",
+"epg_id": "ABCSpark.ca"
+},
+{
+"stream_id": 414210,
+"name": "BBC CANADA",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 414195,
+"name": "BT",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498612,
+"name": "CJWV OLDIES 96.7 FM",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498755,
+"name": "CW 11",
+"group": "CA | Entertainment",
+"epg_id": "KSTW.us"
+},
+{
+"stream_id": 414119,
+"name": "FAMILY CHRGD",
+"group": "CA | Entertainment",
+"epg_id": "CHRGD.ca"
+},
+{
+"stream_id": 498739,
+"name": "FAMILY WEST",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 414051,
+"name": "LUDIKIDS",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 414159,
+"name": "MAV TV",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498686,
+"name": "PEACH TREE",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 414164,
+"name": "RIDE TV",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498679,
+"name": "SHOPPING",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1537291,
+"name": "THE WALKING DEAD CHANNEL",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498711,
+"name": "VTM",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498645,
+"name": "WFN",
+"group": "CA | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498730,
+"name": "GINX ESPORTS TV",
+"group": "CA | Sports",
+"epg_id": "GINXeSportsTVCanada.ca"
+},
+{
+"stream_id": 996820,
+"name": "ROGERS SUPER SPORTS PACK",
+"group": "CA | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 498749,
+"name": "DISNEY JUNIOR FRANCE",
+"group": "CA | Kids",
+"epg_id": "DisneyJunior.ca"
+},
+{
+"stream_id": 498740,
+"name": "FAMILY JR",
+"group": "CA | Kids",
+"epg_id": "FamilyJr.ca"
+},
+{
+"stream_id": 498611,
+"name": "BEST HITS RADIO 80'S",
+"group": "CA | Music",
+"epg_id": ""
+},
+{
+"stream_id": 412812,
+"name": "BET",
+"group": "CA FR | Entertainment",
+"epg_id": "BET.fr"
+},
+{
+"stream_id": 412834,
+"name": "CANAL M FM",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412809,
+"name": "ENGLISH CLUB TV",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412888,
+"name": "ES1 CANADA",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412854,
+"name": "ICI TELEVISION",
+"group": "CA FR | Entertainment",
+"epg_id": "ICITeleToronto.ca"
+},
+{
+"stream_id": 498716,
+"name": "ICI VANCOUVER",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412808,
+"name": "KTO",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412946,
+"name": "LA CHAINE",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412807,
+"name": "LUDIKIDS",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412935,
+"name": "MUSIQUE",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412893,
+"name": "STUDIO CANAL",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412806,
+"name": "SYFY",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412912,
+"name": "TELEMAGINO",
+"group": "CA FR | Entertainment",
+"epg_id": "Telemagino.ca"
+},
+{
+"stream_id": 412819,
+"name": "TIVI 5",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412821,
+"name": "TV5 MONDE INFO",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412820,
+"name": "TV5 MONDE STYLE",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412903,
+"name": "V SHERBROOKE",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 498647,
+"name": "VRAK TV",
+"group": "CA FR | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 412873,
+"name": "YOOPA",
+"group": "CA FR | Entertainment",
+"epg_id": "Yoopa.ca"
+},
+{
+"stream_id": 412936,
+"name": "MOI SPORT",
+"group": "CA FR | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 412871,
+"name": "LA CHAINE DISNEY",
+"group": "CA FR | Kids",
+"epg_id": ""
+},
+{
+"stream_id": 414154,
+"name": "TVA QUEST",
+"group": "CA FR | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 412815,
+"name": "MUSIC PLUS",
+"group": "CA FR | Music",
+"epg_id": ""
+},
+{
+"stream_id": 412844,
+"name": "TRACE AFRICA",
+"group": "CA FR | Music",
+"epg_id": ""
+},
+{
+"stream_id": 412842,
+"name": "TRACE NAIJA",
+"group": "CA FR | Music",
+"epg_id": ""
+},
+{
+"stream_id": 412841,
+"name": "TRACE TOCA",
+"group": "CA FR | Music",
+"epg_id": ""
+},
+{
+"stream_id": 412843,
+"name": "TRACE URBAN",
+"group": "CA FR | Music",
+"epg_id": ""
+},
+{
+"stream_id": 436538,
+"name": "24/7 MIDSOMER MURDERS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 436539,
+"name": "24/7 ONE TREE HILL",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 436540,
+"name": "24/7 SCRUBS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 436541,
+"name": "24/7 THE O.C",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 436542,
+"name": "24/7 UGLY BETTY",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162133,
+"name": "ACORN TV MYSTERIES",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325984,
+"name": "ACTION MAX",
+"group": "US | Entertainment",
+"epg_id": "ActionMax.us"
+},
+{
+"stream_id": 325915,
+"name": "ADULT SWIM",
+"group": "US | Entertainment",
+"epg_id": "AdultSwim.us"
+},
+{
+"stream_id": 1123570,
+"name": "AFV FAMILY",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162124,
+"name": "AMERICA'S GOT TALENT",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162123,
+"name": "AMERICA'S TEST KITCHEN",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162118,
+"name": "ARIRANG TV",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1426447,
+"name": "CIRCLE TV",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 429641,
+"name": "CW",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 429630,
+"name": "CW 8 [MISSOULA]",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 434018,
+"name": "DISTRICT KNOWLEDGE NETWORK",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 434019,
+"name": "DISTRICT OF COLUMBIA NETWORK",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1426446,
+"name": "DUS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162015,
+"name": "FAMILY ENTERTAINMENT TELEVISION",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162014,
+"name": "FAMILY FEUD (STEVE HARVEY)",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 436155,
+"name": "FASHION ONE",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2162009,
+"name": "FM",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325802,
+"name": "GAME TV",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1476374,
+"name": "GET TV",
+"group": "US | Entertainment",
+"epg_id": "GetTV.us"
+},
+{
+"stream_id": 2161986,
+"name": "GREAT",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325862,
+"name": "GREAT AMERICAN COUNTRY",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161959,
+"name": "IN TOUCH +",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161956,
+"name": "INSP WESTERN BOUND",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 434020,
+"name": "KEY TV",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161949,
+"name": "LET'S MAKE A DEAL",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161942,
+"name": "LOVE AFTER LOCKUP",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161941,
+"name": "LOVE KILLS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325887,
+"name": "MAV TV",
+"group": "US | Entertainment",
+"epg_id": "MAVTV.us"
+},
+{
+"stream_id": 2161926,
+"name": "MODERN MARVELS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325970,
+"name": "MOREMAX",
+"group": "US | Entertainment",
+"epg_id": "MoreMax.us"
+},
+{
+"stream_id": 2161924,
+"name": "MOTO GP",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161912,
+"name": "MYSTERIOUS WORLDS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 633363,
+"name": "NEW YORK KNICKS (NYK)",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325967,
+"name": "OUTERMAX",
+"group": "US | Entertainment",
+"epg_id": "OuterMax.us"
+},
+{
+"stream_id": 832053,
+"name": "PADELTIME TV",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325995,
+"name": "PETER GRIFFIN 24H",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161869,
+"name": "PRIMETIME SOAPS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 802401,
+"name": "REAL AMERICA'S VOICE",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 595599,
+"name": "REPLAY HIGHLIGHTS",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 595600,
+"name": "REPLAY INFO",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1520102,
+"name": "THAT 70S SHOW",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161786,
+"name": "THE PRICE IS RIGHT: DREW CAREY",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161784,
+"name": "THE REPAIR SHOP",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325876,
+"name": "THE SPOT 66 (WXPX) TARMA",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161780,
+"name": "THREE STOOGES",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161777,
+"name": "TNA",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2161771,
+"name": "TRIBECA FESTIVAL+",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 325060,
+"name": "Z CLASSIC",
+"group": "US | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 430317,
+"name": "ABC 30 (KDNL) ST. LOUIS",
+"group": "US | Local ABC",
+"epg_id": ""
+},
+{
+"stream_id": 430298,
+"name": "ABC NEWS 2",
+"group": "US | Local ABC",
+"epg_id": ""
+},
+{
+"stream_id": 430296,
+"name": "ABC NEWS INTERNATIONAL",
+"group": "US | Local ABC",
+"epg_id": ""
+},
+{
+"stream_id": 430110,
+"name": "CBS 11 (KCLO) RAPID CITY",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 430092,
+"name": "CBS 12 (WJTV) JACKSON",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 430085,
+"name": "CBS 13 (KRQE) ALBUQUERQUE",
+"group": "US | Local CBS",
+"epg_id": "KRQE.us"
+},
+{
+"stream_id": 430083,
+"name": "CBS 13 (KXMC) MINOT",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 430073,
+"name": "CBS 14 (KMEG) SIOUX CITY",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 430010,
+"name": "CBS 4 (KGBT) HARLINGEN",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 412461,
+"name": "CBS 42 BIRMINGHAM AL (WIAT)",
+"group": "US | Local CBS",
+"epg_id": "WIAT.us"
+},
+{
+"stream_id": 429977,
+"name": "CBS 5 (WTVH) SYRACUSE",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 429955,
+"name": "CBS 7 (WSPA) SPARTANBURG",
+"group": "US | Local CBS",
+"epg_id": ""
+},
+{
+"stream_id": 429634,
+"name": "CW (WPCW)",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429633,
+"name": "CW (WPSG)",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429627,
+"name": "CW 13 [LAREDO]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429624,
+"name": "CW 18 [DAYTONA BEACH]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429620,
+"name": "CW 19 [TULSA]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429619,
+"name": "CW 20 GREENSBORO/HIGH POINT/WINSTON-SALEM AREA",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 412471,
+"name": "CW 21 BIRMINGHAM AL (WTTO)",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429616,
+"name": "CW 26 [CHICAGO]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429612,
+"name": "CW 35 [SAN ANTONIO]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 429631,
+"name": "CW 5 [PALM SPRINGS]",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 2122794,
+"name": "CW 7 ( WSPA) SPARTANBURG",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 324927,
+"name": "CW CHICAGO",
+"group": "US | Local CW",
+"epg_id": ""
+},
+{
+"stream_id": 324946,
+"name": "CW PITTSBURGH",
+"group": "US | Local CW",
+"epg_id": "WPCW.us"
+},
+{
+"stream_id": 429515,
+"name": "FOX (KFXA) CEDAR RAPIDS",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429508,
+"name": "FOX (KRQE) ALBUQUERQUE",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429362,
+"name": "FOX (KRQEDT2) ALBUQUERQUE NEW MEXICO",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429499,
+"name": "FOX (WEVV2) OWENSBORO",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429327,
+"name": "FOX 10 [ALABAMA]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429324,
+"name": "FOX 13 [ALBUQUERQUE]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429473,
+"name": "FOX 17 (KTTW) SIOUX FALLS",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 1574922,
+"name": "FOX 20 (KCVU) CHICO / REDDING",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429460,
+"name": "FOX 23 (WPFO) PORTLAND",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429318,
+"name": "FOX 24 [FORT SMITH]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429313,
+"name": "FOX 41 [YAKIMA]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429311,
+"name": "FOX 44 [EVANSVILLE]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429411,
+"name": "FOX 45 (WRGT) DAYTON",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429309,
+"name": "FOX 50",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429582,
+"name": "FOX 56 WOLF",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429543,
+"name": "FOX NET [APLENA]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429540,
+"name": "FOX NET [CHARLOTTESVILLE VA]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429535,
+"name": "FOX NET [MARQUETTE MI]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429533,
+"name": "FOX NET [MINOT MD]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429530,
+"name": "FOX NET [PRESQUE ISLE ME]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429529,
+"name": "FOX NET [RAPID CITY]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 429527,
+"name": "FOX NET [SHERMAN TX]",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 1536760,
+"name": "FOX TULSA NEWS (KOKI)",
+"group": "US | Local FOX",
+"epg_id": ""
+},
+{
+"stream_id": 2162252,
+"name": "GREENWOOD-GREENVILLE, MS WNBDLP NBC 33 A3 TAMPA C\ua7aeTY",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820311,
+"name": "NBC 15 (WPMI) MOBILE/ALABAMA",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820045,
+"name": "NBC 22 (KSIX) HONOLULU",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820497,
+"name": "NBC 25 (WEEK) PEORIA",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820561,
+"name": "NBC 25 (WEYI) FLINT/SAGINAW/BAY CITY",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820263,
+"name": "NBC 5 (KING) SEATTLE",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820542,
+"name": "NBC 7 (KRNV) RENO",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820077,
+"name": "NBC 8 (WOOD) GRAND RAPIDS",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820489,
+"name": "NBC 9 (WNBW) GAINESVILLE",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 1820333,
+"name": "SEATTLE, WA KING NBC 5",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 2162201,
+"name": "SEATTLE, WA KING NBC 5 A3 SEATTLE C\ua7aeTY",
+"group": "US | Local NBC",
+"epg_id": ""
+},
+{
+"stream_id": 2162301,
+"name": "CHATTANOOGA, TN WNGH PBS 18 A3 WASHINGTON C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162291,
+"name": "CHICAGO, IL WYIN PBS 56 A3 CHICAGO C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162265,
+"name": "EUGENE, OR KEPB PBS 28 A3 BOULDER C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162253,
+"name": "GREENWOOD, MS WMAO PBS 23 A3 TAMPA C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162247,
+"name": "JACKSON, TN WLJT PBS 11 A3 NASHVILLE C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162220,
+"name": "NEW YORK, NY WEDW PBS 49 A3 NEW YORK C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162218,
+"name": "NEW YORK, NY WNJN PBS 50 A3 NEW YORK C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 2162186,
+"name": "WHEELING, WV PBS 65 (VIRTUAL) CLEVELAND C\ua7aeTY",
+"group": "US | Local PBS",
+"epg_id": ""
+},
+{
+"stream_id": 436543,
+"name": "CHEDDAR BUSINESS",
+"group": "US | News",
+"epg_id": "CheddarBusiness.us"
+},
+{
+"stream_id": 1520135,
+"name": "COURT TV: LEGENDARY TRIALS",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 324954,
+"name": "NEWS Y",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 325929,
+"name": "RT DOCUMENTARY",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 610835,
+"name": "SPECTRUM NEWS NY1",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 2161793,
+"name": "THE FIRST 48",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 434021,
+"name": "TRT WORLD",
+"group": "US | News",
+"epg_id": ""
+},
+{
+"stream_id": 2162130,
+"name": "ALL WOMEN'S SPORTS",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 430333,
+"name": "BALLY SPORTS ARIZONA",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 430355,
+"name": "BALLY SPORTS SAN DIEGO",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 430363,
+"name": "BALLY SPORTS SOUTHWEST PLUS (DALLAS)",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 430364,
+"name": "BALLY SPORTS SOUTHWEST PLUS (SAN ANTONIO)",
+"group": "US | Sports",
+"epg_id": "BallySportsSouthwestPlus.us"
+},
+{
+"stream_id": 325031,
+"name": "BEIN SPORTS 2",
+"group": "US | Sports",
+"epg_id": "beINSports2En.qa"
+},
+{
+"stream_id": 525580,
+"name": "DAZN FAST+",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 525579,
+"name": "DAZN RISE",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 325022,
+"name": "ELEVEN SPORTS",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 736024,
+"name": "FANTASY SPORTS NETWORK",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 325015,
+"name": "FOX SPORTS ARIZONA",
+"group": "US | Sports",
+"epg_id": "FOXSports.us"
+},
+{
+"stream_id": 429581,
+"name": "FOX SPORTS COLLEGE ATLANTIC",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 429580,
+"name": "FOX SPORTS COLLEGE CENTRAL",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 429579,
+"name": "FOX SPORTS COLLEGE PACIFIC",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 429559,
+"name": "FOX SPORTS NETBASE",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 325010,
+"name": "FOX SPORTS SAN DIEGO",
+"group": "US | Sports",
+"epg_id": "FOXSports.us"
+},
+{
+"stream_id": 325043,
+"name": "GINX ESPORTS",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 325066,
+"name": "NBC SPORTS NORTHWEST",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 325070,
+"name": "ROOT SPORTS",
+"group": "US | Sports",
+"epg_id": "RootSportsNorthwest.us"
+},
+{
+"stream_id": 2161852,
+"name": "RYZ SPORTS",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 832052,
+"name": "SPORT STAK",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1520105,
+"name": "TEAM USA TV",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 434023,
+"name": "TSN SPORT 2",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 434024,
+"name": "TSN SPORT 3",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 434025,
+"name": "TSN SPORT 4",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 434026,
+"name": "TSN SPORT 5",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 2161747,
+"name": "WOMEN'S SPORTS NETWORK",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 2161745,
+"name": "YAHOO SPORTS",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1860580,
+"name": "YAHOO SPORTS NETWORK",
+"group": "US | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 436158,
+"name": "CINEMAX 5 STARMAX",
+"group": "US | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 1536725,
+"name": "HBO 2",
+"group": "US | Movies",
+"epg_id": "HBO2.us"
+},
+{
+"stream_id": 325974,
+"name": "HBO FAMILY",
+"group": "US | Movies",
+"epg_id": "HBOFamily.us"
+},
+{
+"stream_id": 1536720,
+"name": "HBO SIGNATURE",
+"group": "US | Movies",
+"epg_id": "HBOSignature.us"
+},
+{
+"stream_id": 1536718,
+"name": "HBO ZONE",
+"group": "US | Movies",
+"epg_id": "HBOZone.us"
+},
+{
+"stream_id": 325886,
+"name": "MGM",
+"group": "US | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 325969,
+"name": "MOVIEMAX",
+"group": "US | Movies",
+"epg_id": "MovieMax.us"
+},
+{
+"stream_id": 2161898,
+"name": "NET MOVIES",
+"group": "US | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 324986,
+"name": "3ABN KIDS NETWORK",
+"group": "US | Kids",
+"epg_id": ""
+},
+{
+"stream_id": 2162125,
+"name": "AMERICA'S FUNNIEST HOME VIDEOS",
+"group": "US | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 2162059,
+"name": "CRIME SCENES",
+"group": "US | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 1476260,
+"name": "MOTORTREND",
+"group": "US | Docs & Lifestyle",
+"epg_id": "MotorTrend.us"
+},
+{
+"stream_id": 1520120,
+"name": "NBC LX HOME",
+"group": "US | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 2161866,
+"name": "PURSUIT UP",
+"group": "US | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 2161773,
+"name": "TORQUE BY HISTORY",
+"group": "US | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 668552,
+"name": "MUSIC CHOICE MAX",
+"group": "US | Music",
+"epg_id": ""
+},
+{
+"stream_id": 247101,
+"name": "247BOX TV",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 162293,
+"name": "5 SELECT",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 162397,
+"name": "ANIMAL PLNT +1",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 414041,
+"name": "BBC BRIT",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 672790,
+"name": "BET+",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536229,
+"name": "COMEDY 24/7",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 672789,
+"name": "DEKKOO",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 672787,
+"name": "EROS",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 672786,
+"name": "FLING",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 2091373,
+"name": "GBC",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 339841,
+"name": "GREAT CLASSIC",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 342019,
+"name": "HIGH STREET TV 5",
+"group": "UK | Entertainment",
+"epg_id": "HighStreet5.uk"
+},
+{
+"stream_id": 1536223,
+"name": "ITV SIGNED",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 162320,
+"name": "JML DIRECT",
+"group": "UK | Entertainment",
+"epg_id": "JMLDirect.uk"
+},
+{
+"stream_id": 2040094,
+"name": "LA KATC ABC 3",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536221,
+"name": "LOVE ISLAND 24/7",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1599751,
+"name": "MADAGASCAR",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 672784,
+"name": "MUBI",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 751633,
+"name": "NEW VISION / ARY WORLD",
+"group": "UK | Entertainment",
+"epg_id": "NewVision.uk"
+},
+{
+"stream_id": 672783,
+"name": "NXT",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536219,
+"name": "REALITY 24/7",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 483648,
+"name": "REALITY XTRA IE",
+"group": "UK | Entertainment",
+"epg_id": "RealityXtra.uk"
+},
+{
+"stream_id": 162519,
+"name": "RMTV",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536218,
+"name": "SATURDAY NIGHT EVERY NIGHT!",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1527674,
+"name": "SKY ADVENTURE",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1527708,
+"name": "SKY BOURNE",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 162368,
+"name": "SONY ACTION",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 739288,
+"name": "THAT'S 60S",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 739287,
+"name": "THAT'S 80S",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536217,
+"name": "THE CHASE",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536216,
+"name": "TOWIE TV",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 1536215,
+"name": "VERA",
+"group": "UK | Entertainment",
+"epg_id": ""
+},
+{
+"stream_id": 587992,
+"name": "VIAPLAY XTRA",
+"group": "UK | Entertainment",
+"epg_id": "ViaplayXtra.uk"
+},
+{
+"stream_id": 162146,
+"name": "BLOOMBERG EU",
+"group": "UK | News",
+"epg_id": "BloombergTV.uk"
+},
+{
+"stream_id": 483652,
+"name": "DW NEWS",
+"group": "UK | News",
+"epg_id": ""
+},
+{
+"stream_id": 162151,
+"name": "RT AMERICA",
+"group": "UK | News",
+"epg_id": ""
+},
+{
+"stream_id": 162152,
+"name": "RT DOCUMENTRY",
+"group": "UK | News",
+"epg_id": "RTDocEnglish.ru"
+},
+{
+"stream_id": 162154,
+"name": "RT UK",
+"group": "UK | News",
+"epg_id": ""
+},
+{
+"stream_id": 588048,
+"name": "BEIN SP\u26bdRTS 1 ENGLISH",
+"group": "UK | Sports",
+"epg_id": "beINSports1En.qa"
+},
+{
+"stream_id": 588047,
+"name": "BEIN SP\u26bdRTS 2 ENGLISH",
+"group": "UK | Sports",
+"epg_id": "beINSports2En.qa"
+},
+{
+"stream_id": 1232964,
+"name": "BFBS SPORT 1",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1232963,
+"name": "BFBS SPORT 2",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1232962,
+"name": "BFBS SPORT 3",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1232961,
+"name": "BFBS SPORT 4",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1232960,
+"name": "BFBS SPORT 5",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1232959,
+"name": "BFBS SPORT 6",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 612878,
+"name": "DAZN PPV",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 336320,
+"name": "FANDUEL OHIO",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1527596,
+"name": "SKY SPORTS 2",
+"group": "UK | Sports",
+"epg_id": "skysports2uhd.uk"
+},
+{
+"stream_id": 1290245,
+"name": "SKY SPORTS 2 &",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1290350,
+"name": "TNT SPORT MOSAIC",
+"group": "UK | Sports",
+"epg_id": ""
+},
+{
+"stream_id": 1536230,
+"name": "ALL ACTION MOVIES CHANNEL",
+"group": "UK | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 672788,
+"name": "EPIX",
+"group": "UK | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 162365,
+"name": "MOVIES4MEN",
+"group": "UK | Movies",
+"epg_id": "Movies4Men.uk"
+},
+{
+"stream_id": 162341,
+"name": "SKY CINEMA SUPERHEROES",
+"group": "UK | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 162362,
+"name": "TRUE MOVIES",
+"group": "UK | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 162363,
+"name": "TRUE MOVIES +1",
+"group": "UK | Movies",
+"epg_id": ""
+},
+{
+"stream_id": 162133,
+"name": "CITV",
+"group": "UK | Kids",
+"epg_id": "CITV.uk"
+},
+{
+"stream_id": 1536222,
+"name": "ITV X KIDS",
+"group": "UK | Kids",
+"epg_id": ""
+},
+{
+"stream_id": 910033,
+"name": "DISCOVERY PLUS",
+"group": "UK | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 162379,
+"name": "HISTORY 2",
+"group": "UK | Docs & Lifestyle",
+"epg_id": ""
+},
+{
+"stream_id": 899655,
+"name": "3ABN PRAISE HIM MUSIC NETWORK",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 162424,
+"name": "4 MUSIC",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525665,
+"name": "BBC RADIO 1 ANTHEMS",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525664,
+"name": "BBC RADIO 1 DANCE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525660,
+"name": "BBC RADIO 3 UNWIND",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525653,
+"name": "BBC RADIO BERKSHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525652,
+"name": "BBC RADIO BRISTOL",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525651,
+"name": "BBC RADIO CAMBRIDGE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525650,
+"name": "BBC RADIO CORNWALL",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525649,
+"name": "BBC RADIO COVENTRY & WARWICKSHIRE (CWR)",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525648,
+"name": "BBC RADIO CUMBRIA",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525645,
+"name": "BBC RADIO DERBY",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525644,
+"name": "BBC RADIO DEVON",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525643,
+"name": "BBC RADIO ESSEX",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525641,
+"name": "BBC RADIO GLOUCESTERSHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525640,
+"name": "BBC RADIO GUERNSEY",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525639,
+"name": "BBC RADIO HEREFORD & WORCESTER",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525638,
+"name": "BBC RADIO HUMBERSIDE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525637,
+"name": "BBC RADIO JERSEY",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525636,
+"name": "BBC RADIO KENT",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525635,
+"name": "BBC RADIO LANCASHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525634,
+"name": "BBC RADIO LEEDS",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525633,
+"name": "BBC RADIO LEICESTER",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525632,
+"name": "BBC RADIO LINCOLNSHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525630,
+"name": "BBC RADIO MANCHESTER",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525629,
+"name": "BBC RADIO MERSEYSIDE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525627,
+"name": "BBC RADIO NEWCASTLE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525624,
+"name": "BBC RADIO NOTTINGHAM",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525623,
+"name": "BBC RADIO ORKNEY",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525622,
+"name": "BBC RADIO OXFORD",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525621,
+"name": "BBC RADIO SCOTLAND EXTRA",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525619,
+"name": "BBC RADIO SHEFFIELD",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525618,
+"name": "BBC RADIO SHROPSHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525617,
+"name": "BBC RADIO SOLENT",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525616,
+"name": "BBC RADIO SOLENT WEST DORSET",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525615,
+"name": "BBC RADIO SOMERSET",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525614,
+"name": "BBC RADIO STOKE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525613,
+"name": "BBC RADIO SUFFOLK",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525612,
+"name": "BBC RADIO SURREY",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525611,
+"name": "BBC RADIO SUSSEX",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525610,
+"name": "BBC RADIO TEES",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525609,
+"name": "BBC RADIO THREE COUNTIES",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525606,
+"name": "BBC RADIO WILTSHIRE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525605,
+"name": "BBC RADIO WM",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 1525603,
+"name": "BBC RADIO YORK",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 162403,
+"name": "MTV BASE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 162406,
+"name": "MTV DANCE",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 162407,
+"name": "MTV HITS",
+"group": "UK | Music",
+"epg_id": "MTVHits.uk"
+},
+{
+"stream_id": 162421,
+"name": "TRACE URBAN",
+"group": "UK | Music",
+"epg_id": ""
+},
+{
+"stream_id": 749668,
+"name": "7NOW",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 1537660,
+"name": "9NOW 9RUSH (GOLD-COAST)",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 1537675,
+"name": "9NOW 9RUSH (QLD)",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789218,
+"name": "ACOUNTRY PRACTICE",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789221,
+"name": "ALL SAINTS",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789222,
+"name": "ANGLERS PARADIS",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789760,
+"name": "AUSTRALIA GOT TALANE",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789764,
+"name": "BIOPIC",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789765,
+"name": "BLUE HEELERS",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789766,
+"name": "BLUE LIGHT",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 789767,
+"name": "BONDI VET",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 749687,
+"name": "CHANNEL NEWS ASIA (CNA)",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 799434,
+"name": "EWTN ASIA PACIFIC",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 749944,
+"name": "OUTBACK TRUCKERS",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 749945,
+"name": "PROPERTY DREAMS",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 441335,
+"name": "RACING",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 441331,
+"name": "REDBULL TV",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 441330,
+"name": "REDBULL TV MELBOURNE",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 441329,
+"name": "REDBULL TV NATIONAL",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 441328,
+"name": "REDBULL TV PERTH",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 750645,
+"name": "SKY NEWS NOW",
+"group": "Australia",
+"epg_id": ""
+},
+{
+"stream_id": 1092030,
+"name": "CNC 3 TRINIDAD",
+"group": "Caribbean",
+"epg_id": ""
+}
+]

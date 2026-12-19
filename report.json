@@ -1,0 +1,18 @@
+{
+ "built": "2026-12-19T05:00:00+00:00",
+ "stats": {
+  "by_id": 420,
+  "by_name": 1046,
+  "by_call": 640,
+  "by_alias": 433,
+  "by_loose_id": 28,
+  "by_region": 11,
+  "by_city": 93,
+  "by_other_guide": 32,
+  "none": 351,
+  "events": 10139
+ },
+ "real_schedules": 2702,
+ "channels": 13193,
+ "share_entries": 2910
+}
