@@ -47,13 +47,28 @@ jobs:
           EPG_URL: https://raw.githubusercontent.com/${{ github.repository }}/epg/epg.xml.gz
         run: python3 scripts/build_epg.py layout.json out
 
+      - name: Make playlist template for the website
+        run: |
+          python3 - <<'PY'
+          import json
+          L = json.load(open('layout.json'))
+          out = ['#EXTM3U url-tvg="{EPG}" x-tvg-url="{EPG}"']
+          for ch in L:
+              name = ch['name'].replace(',', ' ').replace('"', "'")
+              logo = (ch.get('logo') or '').replace('"', '')
+              out.append(f'#EXTINF:-1 tvg-id="c{ch["stream_id"]}" tvg-name="{name}" tvg-logo="{logo}" group-title="{ch["title"]}",{name}')
+              out.append('{B}' + str(ch['stream_id']) + '.ts')
+          open('out/template.m3u', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+          print('Template channels:', len(L))
+          PY
+
       - name: Publish guide to the epg branch
         run: |
           cd out
           git init -q -b epg
           git config user.name "epg-bot"
           git config user.email "epg-bot@users.noreply.github.com"
-          git add epg.xml.gz report.json
+          git add epg.xml.gz report.json template.m3u
           git commit -q -m "Guide update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" epg
 
@@ -63,4 +78,16 @@ jobs:
           GIST_ID: ${{ secrets.GIST_ID }}
           IPTV_ACCOUNTS: ${{ secrets.IPTV_ACCOUNTS }}
         if: ${{ env.GIST_TOKEN != '' && env.GIST_ID != '' }}
-        run: python3 scripts/publish_playlists.py
+        run: |
+          if [ -f scripts/publish_playlists.py ]; then
+            python3 scripts/publish_playlists.py
+          else
+            git clone -q "https://x-access-token:${GIST_TOKEN}@gist.github.com/${GIST_ID}.git" gist
+            cp out/playlists/*.m3u gist/
+            cd gist
+            git config user.name "epg-bot"
+            git config user.email "epg-bot@users.noreply.github.com"
+            git add -A
+            git commit -q -m "Playlist update" || echo "No playlist changes"
+            git push -q
+          fi
