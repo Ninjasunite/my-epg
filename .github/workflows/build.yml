@@ -53,21 +53,14 @@ jobs:
           git init -q -b epg
           git config user.name "epg-bot"
           git config user.email "epg-bot@users.noreply.github.com"
-          git add epg.xml.gz epg-share.xml.gz playlist-template.m3u report.json guide_channels.json.gz unmatched.json matched.json
+          git add epg.xml.gz report.json
           git commit -q -m "Guide update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" epg
 
-      - name: Publish playlists to private gist (optional)
+      - name: Publish playlists, one private gist per person (optional)
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
+          IPTV_ACCOUNTS: ${{ secrets.IPTV_ACCOUNTS }}
         if: ${{ env.GIST_TOKEN != '' && env.GIST_ID != '' }}
-        run: |
-          git clone -q "https://x-access-token:${GIST_TOKEN}@gist.github.com/${GIST_ID}.git" gist
-          cp out/playlists/*.m3u gist/
-          cd gist
-          git config user.name "epg-bot"
-          git config user.email "epg-bot@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Playlist update" || echo "No playlist changes"
-          git push -q
+        run: python3 scripts/publish_playlists.py
