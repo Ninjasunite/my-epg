@@ -24,7 +24,7 @@ US247_CATS = {'2057','2058','2059','2060','2061','2062','2063','2064','619'}
 UK247_CATS = {'188'}
 SKIP_CATS = {
     # non-English
-    '2455','2459','1387','772','2367','656','672','774','548',
+    '2455','2459','1387','2367','656','672','774','548',
     '1231','2279','1572','1440','2376','104','105','2216','115','518','395','556','336','983',
     '415','881','879','878','880','877','875','876','411','662','1210',
     # VOD-style "series/originals" channels and FAST clutter
@@ -226,6 +226,57 @@ def assign(ch):
         return f'{country} | Docs & Lifestyle', c, True
     return f'{country} | Entertainment', c, True
 
+# ---------- sports split ----------
+SPORT_FAMILIES = {
+    'US': [('ESPN', r'ESPN'), ('Fox Sports', r'FOX SPORTS|\bFS1\b|\bFS2\b|FOX SOCCER|BIG TEN|\bBTN\b'),
+           ('Bally / FanDuel Regional', r'BALLY|FANDUEL|\bFDSN'),
+           ('Regional Sports', r'\bCSN |CHICAGO SPORTS|SPORTSNET NEW YORK|SPORTSNET PITTSBURGH|NBC SPORTS [A-Z]|NBCS|\bMSG|\bNESN|\bMASN|ROOT SPORTS|ALTITUDE|MARQUEE|YES NETWORK|SPECTRUM SPORTS|MONUMENTAL|SPACE CITY|\bCHSN|\bSNY\b|\bKUNP|ATTSN|AT&T SPORTS|\bSN LA|ARIZONA|WISCONSIN|UTAH|DETROIT|FLORIDA|SUN|SOUTHWEST|NORTH|MIDWEST|OHIO|SOUTH|WEST|SAN DIEGO|NEW ORLEANS|OKLAHOMA|INDIANA|KANSAS'),
+           ('beIN & DAZN', r'BEIN|DAZN')],
+    'CA': [('Rogers Super Sports Pack', r'SUPER SPORTS|ROGERS')],
+    'UK': [('Sky Sports', r'SKY SPORT'), ('TNT Sports', r'TNT SPORT|\bBT SPORT'), ('DAZN', r'DAZN')],
+}
+SLOT_NAMES = {'NFL': 'NFL | Games', 'NBA': 'NBA | League Pass', 'NHL': 'NHL | Games', 'MLB': 'MLB | Games',
+              'College': 'College | Games', 'Soccer': 'Soccer | Matches', 'Motorsport': 'Motorsport | Races',
+              'Fighting': 'Fighting | Events', 'Golf': 'Golf | Events', 'Tennis': 'Tennis | Matches',
+              'Cricket & Rugby': 'Cricket & Rugby | Matches'}
+SLOT_PAT = re.compile(r'\b\d{1,3}\s*$|^\W*\d{1,3}\b|LEAGUE PASS|GAME ?PASS|MLB\.?TV|MILB|EVENT|MATCH|GAME \d|PPV|\bLIVE\b|NO EVENT|:')
+
+def refine(group, name, dedupe):
+    head, _, sub = group.partition(' | ')
+    if head in SPORT_FAMILIES and sub == 'Sports':
+        for fam, pat in SPORT_FAMILIES[head]:
+            if re.search(pat, name):
+                return f'{head} | Sports {fam}'
+        return group
+    if head == 'Sports':
+        lg = sub
+        if not dedupe or (SLOT_PAT.search(name) and not re.search(r'NETWORK|\bTV\b|CHANNEL|REDZONE|RED ZONE|ZONE', name)):
+            return f'Sports | {SLOT_NAMES[lg]}'
+    return group
+
+_assign = assign
+CARIB_JM = {'TVJ', 'CVM', 'JNN', 'TVJ SPORTS'}
+CARIB_SPORTS = {'FLOWSPORTS', 'RUSH SPORTS', 'RUSH SPORTS 2', 'RUSH SPORTS 3', 'RUSH SPORTS PRIME', 'TVJ SPORTS'}
+CARIB = {'CCN TV6', 'CNC3', 'TELE CURACAO', 'IETV', 'CBC TV 8', 'SYNERGY TV', 'TOBAGO UPDATES', 'TTT', 'ZNS TV',
+         'WESN', 'SANKHYA TV', 'TV JAAGRITI', 'TROPICAL'}
+NICE = {'FLOWSPORTS': 'FLOW SPORTS', 'CNC3': 'CNC3 TRINIDAD', 'CCN TV6': 'TV6 TRINIDAD', 'TTT': 'TTT TRINIDAD',
+        'CBC TV 8': 'CBC TV8 BARBADOS', 'ZNS TV': 'ZNS BAHAMAS', 'JNN': 'JNN JAMAICA NEWS'}
+def assign(ch):
+    if str(ch['category_id']) == '772':
+        n = norm(ch['name']).replace('AMP:', '').strip()
+        if n in CARIB_JM and n not in CARIB_SPORTS:
+            return 'Jamaica', NICE.get(n, n), True
+        if n in CARIB_SPORTS:
+            return ('Jamaica | Sports' if n == 'TVJ SPORTS' else 'Caribbean | Sports'), NICE.get(n, n), True
+        if n in CARIB:
+            return 'Caribbean', NICE.get(n, n), True
+        return None
+    r = _assign(ch)
+    if not r:
+        return r
+    g, n, d = r
+    return refine(g, n, d), n, d
+
 # ---------- assign + dedupe ----------
 NOT_CALL = {'WEST','WILD','WIRE','WISH','WORD','KIDS','WARE','WAYS','WEEK','WINE','WOLF','WOOD','WORK','KICK','KING','KNOW'}
 def local_key(group, name):
@@ -267,11 +318,9 @@ for (group, _), items in buckets.items():
                 epg = ch['epg_channel_id']; break
     layout.append({'group': group, 'name': name, 'stream_id': best['stream_id'],
                    'epg_id': epg, 'logo': best.get('stream_icon') or '',
-                   'q': quality(norm(best['name'])), 'num': best['num'],
-                   # every copy of this channel on the provider: [name as the provider writes it, provider guide ID]
-                   'members': [[ch['name'], ch['epg_channel_id'] if ch['epg_channel_id'] != 'TS' else ''] for ch, _ in items]})
+                   'q': quality(norm(best['name'])), 'num': best['num']})
 
-COUNTRY_ORDER = ['CA', 'CA FR', 'US', 'UK', 'Ireland', 'Australia', 'Caribbean']
+COUNTRY_ORDER = ['CA', 'CA FR', 'US', 'UK', 'Ireland', 'Australia', 'Jamaica', 'Caribbean']
 SUB_ORDER = ['Entertainment', 'Local', 'Regional', 'News', 'Sports', 'Movies', 'Kids', 'Docs & Lifestyle', 'Music', '24/7']
 LEAGUE_ORDER = ['NFL', 'NBA', 'NHL', 'MLB', 'College', 'Soccer', 'Fighting', 'Golf', 'Tennis', 'Motorsport', 'Cricket & Rugby']
 
@@ -280,14 +329,17 @@ def group_rank(g):
         return (1.5, 0, 0, g)
     if g.startswith('Events | '):
         return (3, 0, 0, g)
-    if g == 'Caribbean':
-        return (1, 6, 0, g)
     if g.startswith('Sports | '):
-        return (2, LEAGUE_ORDER.index(g[9:]), 0, g)
+        lg, _, part = g[9:].partition(' | ')
+        return (2, LEAGUE_ORDER.index(lg), 1 if part else 0, g)
     head, _, sub = g.partition(' | ')
     if head == 'CA FR': ci = 1
     else: ci = COUNTRY_ORDER.index(head)
     si = next((i for i, s in enumerate(SUB_ORDER) if sub.startswith(s)), -1) if sub else -2
+    FAM_ORDER = ['Sports', 'Sports ESPN', 'Sports Fox Sports', 'Sports Bally / FanDuel Regional', 'Sports Regional Sports',
+                 'Sports beIN & DAZN', 'Sports Sky Sports', 'Sports TNT Sports', 'Sports DAZN', 'Sports Rogers Super Sports Pack']
+    if sub in FAM_ORDER:
+        si = si + FAM_ORDER.index(sub) / 100
     return (1, ci, si, g)
 
 def item_rank(it):
@@ -309,7 +361,7 @@ print('TOTAL', len(layout), 'with guide', sum(1 for i in layout if i['epg_id']))
 
 # ---------- emoji display names ----------
 FLAGS = {'CA': '🇨🇦 CA', 'CA FR': '⚜️ CA FR', 'US': '🇺🇸 US', 'UK': '🇬🇧 UK', 'Ireland': '🇮🇪 Ireland',
-         'Australia': '🇦🇺 Australia', 'Caribbean': '🌴 Caribbean'}
+         'Australia': '🇦🇺 Australia', 'Jamaica': '🇯🇲 Jamaica', 'Caribbean': '🌴 Caribbean'}
 SUBS = {'Entertainment': '🎭 Entertainment', 'News': '📰 News', 'Sports': '🏟️ Sports', 'Movies': '🎬 Movies',
         'Kids': '🧸 Kids', 'Docs & Lifestyle': '🌍 Docs & Lifestyle', 'Music': '🎵 Music', '24/7': '🔁 24/7',
         'Regional': '📍 Regional'}
@@ -320,14 +372,16 @@ def pretty(g):
     if g == 'PPV':
         return '💰 PPV Events'
     if g.startswith('Sports | '):
-        lg = g[9:]
-        return f'{LEAGUE_EMOJI[lg]} {lg}'
+        lg, _, part = g[9:].partition(' | ')
+        return f'{LEAGUE_EMOJI[lg]} {lg}' + (f' | {part}' if part else '')
     if g.startswith('Events | '):
         return f'📺 Events | {g[9:]}'
     head, _, sub = g.partition(' | ')
     h = FLAGS.get(head, head)
     if not sub:
         return h
+    if sub.startswith('Sports '):
+        return f'{h} | 🏟️ {sub[7:]}'
     if sub.startswith('Local'):
         return f'{h} | 📍 {sub}'
     return f'{h} | {SUBS.get(sub, sub)}'
