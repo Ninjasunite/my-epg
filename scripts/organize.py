@@ -10,10 +10,18 @@ src, out = sys.argv[1], sys.argv[2]
 data = json.load(open(src))
 
 # ---------- provider category pools ----------
-EXTRA_CATS = {'2041','1689','1888'}
+EXTRA_CATS = set()  # Prime, DirecTV and Roku now live only in their own service groups
+SERVICE_CATS = {'1689': 'Prime Video Channels', '1985': 'Prime Video Channels', '1988': 'Prime Video Channels',
+                '2041': 'DirecTV (AT&T)', '1888': 'The Roku Channel', '2017': 'Tubi',
+                '2056': 'Netflix Series', '1886': 'HBO Max Originals', '1056': 'Hulu Originals',
+                '1884': 'Disney+ Series', '1885': 'Peacock Originals', '612': 'Paramount+ Originals',
+                '1940': 'OnePlay', '1109': 'Cinemania Movies'}
+SERVICE_ORDER = ['Prime Video Channels', 'DirecTV (AT&T)', 'The Roku Channel', 'Tubi', 'Netflix Series',
+                 'HBO Max Originals', 'Hulu Originals', 'Disney+ Series', 'Peacock Originals',
+                 'Paramount+ Originals', 'OnePlay', 'Cinemania Movies']
 US_CATS = {'58','491','490','493','598','599','600','601','602','1033','492','603','613',
            '2036','2049','597','604','606','605','1016','1021','1185','2304','2041','1689','1888'}
-CA_CATS = {'62','583','584','585','586','588','689','1451','1094','1988'}
+CA_CATS = {'62','583','584','585','586','588','689','1451','1094'}
 UK_CATS = {'47','1141','1961','1244','956','1145','302','676','1062','305','381','306','1143',
            '304','1142','1963','1964','1965','1729','1730','1731','303','1641','1640','978',
            '1728','1727','1726','1811','402'}
@@ -28,8 +36,8 @@ SKIP_CATS = {
     '1231','2279','1572','1440','2376','104','105','2216','115','518','395','556','336','983',
     '415','881','879','878','880','877','875','876','411','662','1210',
     # VOD-style "series/originals" channels and FAST clutter
-    '2017','1940','1109','1110','2056','2213','2214','612','1056','1884','1885','1886','1956',
-    '1845','1864','1968','1969','1970','1971','1985','1732',
+    '1110','2213','2214','1956',
+    '1845','1864','1968','1969','1970','1971','1732',
     # duplicate copies of event packages (identical twin categories)
     '1649','921','929','2221','1086',
 }
@@ -41,7 +49,7 @@ def norm(s):
 SPANISH = re.compile(r'TELEMUNDO|UNIVISION|UNIM[AÁ]S|TUDN|ESPA[NÑ]OL|\bLATIN|DEPORTES|NOTICIAS|SOMOS|GALAVISION|ESTRELLA|AZTECA|\bCINE\b|\bVIX\b|NATURALEZA|SALVADOR|CANAL SUR|AL HADATH|ZEE TV|INDIA TODAY|NOVELA|PEL[IÍ]CULAS|LUCHA|\bTELE |MUNDO|\bSUR\b|FUTBOL|F[UÚ]TBOL|\(SP\)|\bIT\|')
 FRENCH = re.compile(r'\bTVA\b|\bICI\b|\bRDS\b|\bLCN\b|HISTORIA|EVASION|ADDIK|CANAL |\bUNIS\b|TELEMAGINO|T[EÉ]L[EÉ][- ]QU[EÉ]BEC|SERIES\+|PRISE 2|Z T[EÉ]L[EÉ]|\bVRAK|\bCASA\b|ZESTE|SUPER [EÉ]CRAN|AMI T[EÉ]L[EÉ]|\bTFO\b|SAVOIR|\bTV5\b|M[EÉ]T[EÉ]OM[EÉ]DIA|YOOPA|\bMAX\b(?! )|\bOMNI\b|ZEE TV|\bTLN\b|\bATN\b|TELELATINO|MOI ET CIE|ELLE FICTIONS|TV JAPAN|ARTV|EXPLORA|NOOVO|\bV T[EÉ]L[EÉ]|LE CANAL')
 
-PREFIX = re.compile(r'^\s*(CA EN|CA FR|CA|US|UK|IRL|AU|TV|NOW|VIP|PRIME|AT&T|RK|MLB|NBA)\s*:\s*')
+PREFIX = re.compile(r'^\s*(CA EN|CA FR|CA|US|UK|IRL|AU|TV|NOW|VIP|PRIME|AT&T|RK|TUBI|EN|MLB|NBA)\s*:\s*')
 
 QUAL_TOKENS = r'(UHD|FHD|HD|SD|4K|8K|RAW|HEVC|H265|3840P|2160P|1080P|720P|60 ?FPS|50 ?FPS|◉|\(BK\)|BK|\((?:A|B|C|D|E|F|H|S|PC|GT|CA)\)|PLUS HD)'
 
@@ -165,6 +173,11 @@ def assign(ch):
     c = clean(raw)
     if not c:
         return None
+
+    if cat in SERVICE_CATS:
+        if re.search(r'\bINFO$', c):
+            return None
+        return f'Service | {SERVICE_CATS[cat]}', c, True
 
     if cat in US247_CATS or cat in UK247_CATS:
         country = 'UK' if cat in UK247_CATS else 'US'
@@ -327,6 +340,8 @@ LEAGUE_ORDER = ['NFL', 'NBA', 'NHL', 'MLB', 'College', 'Soccer', 'Fighting', 'Go
 def group_rank(g):
     if g == 'PPV':
         return (1.5, 0, 0, g)
+    if g.startswith('Service | '):
+        return (1.2, SERVICE_ORDER.index(g[10:]), 0, g)
     if g.startswith('Events | '):
         return (3, 0, 0, g)
     if g.startswith('Sports | '):
@@ -368,7 +383,11 @@ SUBS = {'Entertainment': '🎭 Entertainment', 'News': '📰 News', 'Sports': '�
 LEAGUE_EMOJI = {'NFL': '🏈', 'NBA': '🏀', 'NHL': '🏒', 'MLB': '⚾', 'College': '🎓', 'Soccer': '⚽',
                 'Fighting': '🥊', 'Golf': '⛳', 'Tennis': '🎾', 'Motorsport': '🏎️', 'Cricket & Rugby': '🏉'}
 
+FREE_TV = {'Prime Video Channels', 'DirecTV (AT&T)', 'The Roku Channel', 'Tubi'}
 def pretty(g):
+    if g.startswith('Service | '):
+        name = g[10:]
+        return ('📡 ' if name in FREE_TV else '🍿 ') + name
     if g == 'PPV':
         return '💰 PPV Events'
     if g.startswith('Sports | '):
